@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortress Equipment</title>
+    <link rel="stylesheet" href="style.css">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@700,300&display=swap" rel="stylesheet">
+
+
+    
+</head>
+<body>
+    <!-- navbar section -->
+    <nav class="navbar">
+        <div class="navbar__container">
+          <a href="/" id="navbar__logo">Teamfortress Shop</a>
+          <div class="navbar__toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+          <ul class="navbar__menu">
+            <li class="navbar__item">
+                <a href="/" class="navbar__links">Home</a>
+            </li>
+                        <li class="navbar__item">
+                <a href="/tech.html" class="navbar__links">Tech</a>
+            </li>
+                        <li class="navbar__item">
+                <a href="/tech.html" class="navbar__links">Products</a>
+            </li>
+                        <li class="navbar__btn">
+                <a href="/tech.html" class="button">Order now</a>
+            </li>
+            
+          </ul>
+
+         </div>
+
+
+    </nav>
+
+    <!-- heroimage -->
+     <div class="heroimage">
+      <div class="heroimg__container">
+        <img src="assets/bannertf2 max.png" alt="pic">
+      </div>
+     </div>
+
+
+     <!-- more product -->
+      <div class="turntable">
+        <div class="turntable__container">
+          <canvas id="canvas1" class="canvas1"></canvas>
+                  <!-- Color Buttons -->
+          <div class="color-buttons">
+            <button class="color-btn red"></button>
+            <button class="color-btn blue"></button>
+            <button class="color-btn green"></button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Testimonials Section -->
+
+       <section class="testimonials">
+         <h1>You also might like...</h1>
+          <div class="testimonials__container">
+
+           <a href="/heavy.html" class="testimonial">
+             <img src="assets/flamethrowers.jpg" alt="Customer 1">
+             <p>"Flamethrower"</p>
+             <h3>— Pyro</h3>
+           </a>
+
+          <a href="/sniper.html" class="testimonial">
+            <img src="assets/rocketlauncher1.jpg" alt="Customer 2">
+            <p>"RocketLauncher"</p>
+            <h3>— Soldier</h3>
+          </a>
+
+          <a href="/tech.html" class="testimonial">
+            <img src="assets/sentry_build.jpg" alt="Customer 3">
+            <p>"SentryGun"</p>
+            <h3>— Engineer</h3>
+          </a>
+
+  </div>
+</section>
+
+
+
+
+     <!-- footer section -->
+      <div class="footer__container">
+        <div class="footer__links">
+            <div class="footer__link--wrapper">
+                <div class="footer__link--items">
+                    <h2>About Us</h2>
+                    <a href="/">How it works</a>
+                    <a href="/">Testimonals</a>
+                    <a href="/">Careers</a>
+                    <a href="/">Investments</a>
+                    <a href="/">Terms Of Service</a>
+                </div>
+                <div class="footer__link--items">
+                    <h2>Contact Us</h2>
+                    <a href="/">Contact</a> 
+                    <a href="/">Support</a>
+                    <a href="/">Destinations</a> 
+                    <a href="/">Sponsorships</a>
+                </div>
+            </div>
+             <div class="footer__link--wrapper">
+                <div class="footer__link--items">
+                    <h2>Social Media</h2>
+                    <a href="/">Instagram</a> 
+                    <a href="/">Facebook</a>
+                    <a href="/">Youtube</a> 
+                    <a href="/">Twitter</a>
+                </div>
+            </div>
+        </div>
+      <section class="social__media">
+        <div class="social__media--wrap">
+          <div class="footer__logo">
+            <a href="/" id="footer__logo"><i class="fas fa-gem"></i>Teamfortress Shop</a>
+          </div>
+          <p class="website__rights">© Valve 2020. All rights reserved</p>
+          <div class="social__icons">
+            <a
+              class="social__icon--link"
+              href="/"
+              target="_blank"
+              aria-label="Facebook"
+            >
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a
+              class="social__icon--link"
+              href="/"
+              target="_blank"
+              aria-label="Instagram"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              class="social__icon--link"
+              href="/"
+              target="_blank"
+              aria-label="Youtube"
+            >
+              <i class="fab fa-youtube"></i>
+            </a>
+            <a
+              class="social__icon--link"
+              href="/"
+              target="_blank"
+              aria-label="Twitter"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a
+              class="social__icon--link"
+              href="/"
+              target="_blank"
+              aria-label="LinkedIn"
+            >
+              <i class="fab fa-linkedin"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="app.js"></script>
+    
+    <script src="scripts/main.js"></script>
+    <script type="module">
+import {
+    ViewerApp,
+    AssetManagerPlugin,
+    addBasePlugins,
+    Color
+} from 'webgi';
+
+async function setupFlamethrowerViewer() {
+    // Initialize viewer
+    const viewer = new ViewerApp({ canvas: document.getElementById('canvas1') });
+
+    await addBasePlugins(viewer);
+    await viewer.addPlugin(AssetManagerPlugin);
+
+    const manager = await viewer.getPlugin(AssetManagerPlugin);
+
+    // Load environment
+    await viewer.setEnvironmentMap("./assets/autumn forest.hdr");
+
+    // Load your flamethrower GLB
+    await viewer.load("./assets/detonator_flare_gun_from_team_fortress_2.glb");
+
+    // Camera settings
+    viewer.scene.activeCamera.position.set(1, 1.25, -5);
+    viewer.scene.activeCamera.target.set(0, 0, 0);
+    const options = viewer.scene.activeCamera.getCameraOptions();
+    options.fov = 25;
+    viewer.scene.activeCamera.setCameraOptions(options);
+
+    // Controls
+    const controls = viewer.scene.activeCamera.controls;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1;
+    controls.enableDamping = true;
+    controls.rotateSpeed = 2.0;
+    controls.enableZoom = true;
+    controls.enablePan = true;
+    controls.minDistance = 1;
+    controls.maxDistance = 12;
+
+    // Optional: change material color if needed
+    const flameMat = manager.materials.findMaterialsByName('FlameColor')[0];
+    document.querySelector('.red')?.addEventListener('click', () => {
+        flameMat.color = new Color(0xff2a2a);
+        viewer.scene.setDirty();
+    });
+    document.querySelector('.blue')?.addEventListener('click', () => {
+        flameMat.color = new Color(0x0070ff);
+        viewer.scene.setDirty();
+    });
+    document.querySelector('.green')?.addEventListener('click', () => {
+        flameMat.color = new Color(0x00c853);
+        viewer.scene.setDirty();
+    });
+}
+
+setupFlamethrowerViewer();
+</script>
+</body>
+</html>
